@@ -1,70 +1,29 @@
+Here’s a **simplified and shorter version** of your `README.md` that keeps it clear and developer-friendly:
 
 ---
 
-# Blockchain AI Agent
+# 🧠 Blockchain AI Agent
 
-**Blockchain AI Agent** is an open-source framework that enables developers to integrate AI-powered agents with **Solana** and **EVM** (Ethereum Virtual Machine) blockchains. With built-in tools and streamlined APIs, the agent empowers developers to perform advanced blockchain operations autonomously using AI models
-
----
-
-## 🌟 Features
-
-### 🚀 **Blockchain Operations**
-#### **Solana Integration**
-- **Token Management**
-  - Mint SPL tokens
-  - Transfer assets
-  - Stake SOL
-  - Execute compressed airdrops
-- **NFT Utilities**
-  - Create and list NFTs with Metaplex
-  - Build collections and marketplaces
-- **DeFi Protocols**
-  - Swap tokens with Jupiter
-  - Manage liquidity with Raydium and Orca
-  - Lend and borrow assets on Solana platforms
-- **Market Data**
-  - Fetch Pyth price feeds
-  - Resolve domains with SNS
-- **Advanced Actions**
-  - Execute transactions via Jito bundles
-  - Manage perpetuals with Drift Protocol
-
-#### **EVM Integration**
-- **Smart Contract Interaction**
-  - Deploy, call, and manage Solidity-based contracts
-  - Execute ERC20/721 operations
-- **Token Management**
-  - Launch tokens (ERC20) with custom parameters
-  - Transfer assets across wallets
-- **DeFi Protocols**
-  - Trade tokens on Uniswap, PancakeSwap, and other DEXs
-  - Stake assets on popular EVM protocols
-  - Fetch market data using Chainlink price oracles
-- **NFT Operations**
-  - Mint, transfer, and list NFTs for sale
-  - Manage metadata and royalties
+**Blockchain AI Agent** is a lightweight framework that connects AI models with **Solana** and **EVM-based** blockchains. Automate tasks like token management, DeFi interactions, NFT operations, and more — all powered by AI.
 
 ---
 
-### 🤖 **AI Features**
-- **Autonomous Execution**
-  - AI agents can independently perform blockchain actions
-  - Configurable decision-making and execution intervals
-- **LangChain Integration**
-  - Prebuilt tools for natural language command execution
-  - Support for memory and persistent interactions
-- **Multi-Blockchain Compatibility**
-  - Seamless switching between Solana and EVM blockchains
-- **Customizable Workflows**
-  - Extendable modules for task-specific AI agents
-  - Fully typed APIs for TypeScript developers
+## ⚙️ Features
+
+### 🔗 Blockchain
+
+* **Solana**: Mint tokens, airdrop, swap with Jupiter, use Drift, create NFTs, etc.
+* **EVM**: Deploy & interact with contracts, swap via Uniswap, mint ERC721s, etc.
+
+### 🤖 AI
+
+* Execute blockchain tasks from natural language using OpenAI + LangChain
+* Generate NFT artwork via DALL·E
+* Create smart agents with custom workflows
 
 ---
 
-## 📦 Installation
-
-Install the library via npm:
+## 📦 Install
 
 ```bash
 npm install blockchain-ai-agent
@@ -72,169 +31,56 @@ npm install blockchain-ai-agent
 
 ---
 
-## 🔧 Configuration
+## 🚀 Quick Start
 
-To initialize the agent for Solana and EVM, provide your wallet credentials and the respective RPC URLs.
-
-```typescript
+```ts
 import { BlockchainAIAgent } from "blockchain-ai-agent";
 
 const agent = new BlockchainAIAgent({
   solana: {
-    privateKey: "your-solana-wallet-private-key",
+    privateKey: "YOUR_SOLANA_PRIVATE_KEY",
     rpcUrl: "https://api.mainnet-beta.solana.com",
   },
   evm: {
-    privateKey: "your-evm-wallet-private-key",
+    privateKey: "YOUR_EVM_PRIVATE_KEY",
     rpcUrl: "https://mainnet.infura.io/v3/YOUR_INFURA_PROJECT_ID",
   },
-  aiApiKey: "your-openai-api-key", // Optional for AI-driven actions
+  aiApiKey: "YOUR_OPENAI_KEY", // optional
 });
 ```
 
 ---
 
-## 📃 Usage Examples
+## 💡 Examples
 
-### **1. Mint and Transfer Tokens (Solana)**
+```ts
+// Mint a Solana token
+await agent.solana.mintToken({ name: "AIT", symbol: "AIT", decimals: 9, supply: 1000 });
 
-```typescript
-const tokenMint = await agent.solana.mintToken({
-  name: "AI Token",
-  symbol: "AIT",
-  uri: "https://example.com/metadata.json",
-  decimals: 9,
-  supply: 1000000,
-});
+// Swap USDT for ETH on EVM
+await agent.evm.swapTokens({ dex: "uniswap", inputToken: "USDT", outputToken: "ETH", amount: 100 });
 
-await agent.solana.transfer({
-  mint: tokenMint,
-  to: "recipient-wallet-address",
-  amount: 100,
-});
-```
-
-### **2. Swap Tokens (EVM)**
-
-```typescript
-const tx = await agent.evm.swapTokens({
-  dex: "uniswap",
-  inputToken: "USDT",
-  outputToken: "ETH",
-  amount: 100, // USDT amount
-  slippage: 1, // 1%
-});
-console.log("Swap Transaction Hash:", tx);
-```
-
-### **3. Deploy an NFT Collection**
-
-#### **Solana**
-```typescript
-const collection = await agent.solana.createCollection({
-  name: "AI Art",
-  symbol: "AIA",
-  uri: "https://example.com/collection-metadata.json",
-});
-```
-
-#### **EVM**
-```typescript
-const nft = await agent.evm.deployNFT({
-  name: "AI Art NFT",
-  symbol: "AIA",
-  baseUri: "https://example.com/nft-metadata/",
-});
-```
-
-### **4. Fetch Market Data**
-#### **Solana**
-```typescript
-const solPrice = await agent.solana.getPrice("SOL/USD");
-console.log("Current SOL Price:", solPrice);
-```
-
-#### **EVM**
-```typescript
-const ethPrice = await agent.evm.getPrice("ETH/USD", "chainlink");
-console.log("Current ETH Price:", ethPrice);
+// Run AI command
+await agent.ai.executeCommand("Create a collection of NFTs on Solana");
 ```
 
 ---
 
-## 🤖 AI Agent Integration
+## 🌐 Supports
 
-### **Natural Language Commands**
-Integrate AI for processing blockchain tasks via natural language commands.
-
-```typescript
-const result = await agent.ai.executeCommand("Create an NFT on Solana with 5% royalties");
-console.log("AI Response:", result);
-```
-
-### **NFT Artwork Generation**
-Use DALL-E to generate custom NFT artwork.
-
-```typescript
-const nftImage = await agent.ai.generateNFTArtwork({
-  prompt: "A futuristic AI in a neon city",
-});
-console.log("NFT Image URL:", nftImage);
-```
+* **Chains**: Solana, Ethereum, BSC, Polygon, Avalanche, Optimism, Arbitrum, Fantom
+* **AI**: OpenAI (GPT-4), DALL·E, LangChain
 
 ---
 
-## 🌐 Supported Platforms
+## 🙌 Contribute
 
-### Blockchain Networks:
-- **Solana**
-- **EVM-Compatible Chains**:
-  - Ethereum
-  - Binance Smart Chain
-  - Polygon
-  - Avalanche
-  - Fantom
-  - Arbitrum
-  - Optimism
-
-### AI Frameworks:
-- OpenAI (ChatGPT, GPT-4)
-- LangChain
-- DALL-E
+We welcome PRs! See `CONTRIBUTING.md`.
 
 ---
 
-## 📚 Documentation
-
-Explore the full documentation at [docs.blockchain-ai-agent.com](https://docs.blockchain-ai-agent.com).
+**Made with ❤️ by [@midaBricoll](https://t.me/midaBricoll)**
 
 ---
 
-## 🛠️ Contributing
-
-We welcome contributions! Please follow the guidelines in [CONTRIBUTING.md](CONTRIBUTING.md) to submit a PR.
-
----
-
-## 🛡️ Security
-
-**Important**: This toolkit involves sensitive operations like private key handling. Always use it in a secure environment.
-
----
-
-## 🧧 Funding
-
-If you’d like to support this open-source project, please donate to the treasury wallet:
-
-- **Solana Address**: `5AhN9khvQDbepm3DyotLefYhE9AD5RnDSsHWpaJiGuq1`
-- **EVM Address**: `0xf7Da17CC5f2F7e8667c0dC2BbA50BFe08D277e43`
-
----
-
-# 👨‍💻 Author
-### 📞 Telegram: [0xOpsDev](https://t.me/its0xopsdev)   
-https://t.me/its0xopsdev
-
-
-
-Let me know if you'd like to tweak any section or add further customizations!
+Let me know if you want a version tailored for a landing page or NPM package.
